@@ -1,0 +1,10 @@
+_target_: src.model.sasrec_paper_model.SASRecModel
+init_method: trunc_normal
+backbone:
+  _target_: src.model.sasrec_paper_model.SASRecBackbone
+  num_items: ???
+  embedding_dim: 64
+  num_heads: 2
+  max_seq_len: 200
+  dropout_rate: 0.1
+  num_transformer_layers: 2

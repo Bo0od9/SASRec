@@ -1,0 +1,29 @@
+defaults:
+  - model: sasrec
+  - writer: wandb
+  - metrics: sasrec
+  - datasets: sasrec
+  - dataloader: sasrec
+  - _self_
+optimizer:
+  _target_: torch.optim.Adam
+  lr: 1e-3
+lr_scheduler:
+  _target_: torch.optim.lr_scheduler.StepLR
+  gamma: 0.9
+  step_size: ${trainer.epoch_len}
+loss_function:
+  _target_: src.loss.SASRecRealLoss
+trainer:
+  log_step: 50
+  n_epochs: 20
+  epoch_len: 500
+  device_tensors: ["history", "labels"]
+  resume_from: null
+  device: auto
+  override: False
+  monitor: "max val_dcg@1000"
+  save_period: 5
+  early_stop: ${trainer.n_epochs}
+  save_dir: "saved"
+  seed: 1337

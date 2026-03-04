@@ -1,0 +1,12 @@
+defaults:
+  - model: sasrec
+  - metrics: sasrec
+  - datasets: sasrec
+  - dataloader: sasrec
+  - _self_
+inferencer:
+  device_tensors: ["history", "labels"] # which tensors should be on device (ex. GPU)
+  device: auto # device name or "auto"
+  save_path: "sasrec_inference" # any name here, can be a dataset name
+  seed: 1337
+  from_pretrained: "saved/model_best.pth" # path to the pretrained model

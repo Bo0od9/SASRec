@@ -1,0 +1,15 @@
+train: []
+
+inference:
+  - _target_: src.metrics.HitRateAtK
+    k: 10
+  - _target_: src.metrics.HitRateAtK
+    k: 100
+  - _target_: src.metrics.HitRateAtK
+    k: 1000
+  - _target_: src.metrics.DCGAtK
+    k: 10
+  - _target_: src.metrics.DCGAtK
+    k: 100
+  - _target_: src.metrics.DCGAtK
+    k: 1000

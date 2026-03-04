@@ -1,0 +1,8 @@
+train:
+  _target_: src.datasets.YambdaDataset
+  data_path: "data/processed/yambda/train.parquet"
+  max_seq_len: 200
+val:
+  _target_: src.datasets.YambdaDataset
+  data_path: "data/processed/yambda/valid.parquet"
+  max_seq_len: 200
